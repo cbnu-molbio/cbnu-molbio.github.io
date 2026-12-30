@@ -11,6 +11,8 @@ export default defineConfig({
     defaultLocale: 'ko',
     routing: { prefixDefaultLocale: false },
   },
+  // 미리보기 화면 아래를 가리는 개발용 막대를 끕니다.
+  devToolbar: { enabled: false },
   vite: {
     plugins: [tailwindcss()],
   },

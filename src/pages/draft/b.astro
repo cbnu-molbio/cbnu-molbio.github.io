@@ -1,0 +1,418 @@
+---
+// 시안 B: 글자와 구조 중심. 전기영동 젤의 세로 레인과 로딩 염료 색에서 출발했습니다.
+import '@fontsource/ibm-plex-sans-kr/400.css';
+import '@fontsource/ibm-plex-sans-kr/500.css';
+import '@fontsource/ibm-plex-sans-kr/700.css';
+import DraftLayout from '../../layouts/DraftLayout.astro';
+import { TBD, menu, topics, news, directions } from './_data';
+---
+
+<DraftLayout title="시안 B">
+  <div class="field">
+    <header class="top">
+      <a class="brand" href="#main">연구실 이름 {TBD}</a>
+      <nav class="menu-wide" aria-label="주 메뉴">
+        {menu.map((m, i) => <a href="#main" aria-current={i === 0 ? 'page' : undefined}>{m}</a>)}
+      </nav>
+      <details class="menu-small">
+        <summary>메뉴</summary>
+        <nav aria-label="주 메뉴">
+          {menu.map((m) => <a href="#main">{m}</a>)}
+        </nav>
+      </details>
+    </header>
+    <div class="intro">
+      <h1>연구실을 소개하는 한 문장 {TBD}</h1>
+      <div class="photo hero-photo" role="img" aria-label="대표 사진 자리">대표 사진 {TBD}</div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="topics" aria-labelledby="b-topics">
+      <h2 id="b-topics">연구 주제</h2>
+      <ul>
+        {
+          topics.map((t) => (
+            <li>
+              <a href="#main">
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+                <div class="photo" role="img" aria-label={`${t.photo} 자리`}>{t.photo} {TBD}</div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="news" aria-labelledby="b-news">
+      <h2 id="b-news">최근 소식</h2>
+      <div>
+        <ul>
+          {
+            news.map((n) => (
+              <li>
+                <a href="#main">
+                  <span class="news-date">날짜 {n.date}</span>
+                  <span class="news-title">{n.title}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="more" href="#main">소식 모두 보기</a>
+      </div>
+    </section>
+
+    <section class="visit" aria-labelledby="b-visit">
+      <h2 id="b-visit">찾아오는 길</h2>
+      <dl>
+        {directions.map((d) => (
+          <div>
+            <dt>{d.label}</dt>
+            <dd>{d.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="photo map" role="img" aria-label="지도 자리">지도 {TBD}</div>
+    </section>
+  </main>
+
+  <footer>연구실 이름 {TBD}</footer>
+</DraftLayout>
+
+<style is:global>
+  :root {
+    --gel: #eaeff8;
+    --ink: #15173d;
+    --violet: #2b2f94; /* 브로모페놀 블루 */
+    --cyan: #8fd3e3; /* 자일렌 시아놀 */
+    --orange: #f5a83c; /* 오렌지 G */
+    --sans: 'IBM Plex Sans KR', sans-serif;
+    --side: clamp(1.25rem, 3.5vw, 3.5rem);
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background: var(--gel);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  ul {
+    list-style: none;
+  }
+  :focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+  }
+</style>
+
+<style>
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    line-height: 1.25;
+  }
+  .photo {
+    display: flex;
+    align-items: flex-end;
+    padding: 0.9rem 1.1rem;
+    color: var(--ink);
+    font-size: 0.9375rem;
+  }
+
+  /* 보라색 면: 메뉴, 소개 문장, 대표 사진 */
+  .field {
+    background: var(--violet);
+    color: #fff;
+  }
+  .top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 4.75rem;
+    padding: 0 var(--side);
+  }
+  .brand {
+    font-weight: 700;
+  }
+  .menu-wide {
+    display: flex;
+    gap: 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .menu-wide a {
+    padding: 0.35rem 0.7rem;
+  }
+  .menu-wide a:hover,
+  .menu-wide a[aria-current] {
+    background: #fff;
+    color: var(--violet);
+  }
+  .menu-small {
+    display: none;
+  }
+  .intro {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--side);
+    align-items: end;
+    padding: 3rem var(--side) 0;
+  }
+  h1 {
+    align-self: start;
+    max-width: 12em;
+    font-size: clamp(2.5rem, 7vw, 6.75rem);
+    line-height: 1.12;
+    text-wrap: balance;
+    letter-spacing: -0.05em;
+  }
+  .hero-photo {
+    height: min(62vh, 36rem);
+    background: #a9b1e6;
+  }
+
+  /* 세 주제는 젤의 레인처럼 같은 선에서 출발해 서로 다른 거리까지 내려갑니다 */
+  .topics {
+    padding: 4.5rem var(--side) 0;
+  }
+  .topics ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: var(--side);
+    margin-top: 2rem;
+  }
+  .topics li {
+    clip-path: inset(0 0 0 0);
+    animation: run 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .topics li a {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+  }
+  .topics li:nth-child(1) a {
+    min-height: 25rem;
+    background: var(--violet);
+    color: #fff;
+  }
+  .topics li:nth-child(2) a {
+    min-height: 33rem;
+    background: var(--cyan);
+  }
+  .topics li:nth-child(3) a {
+    min-height: 41rem;
+    background: var(--orange);
+  }
+  .topics li:nth-child(1) {
+    animation-duration: 0.8s;
+  }
+  .topics li:nth-child(3) {
+    animation-duration: 1.4s;
+  }
+  .topics h3 {
+    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+    line-height: 1.25;
+  }
+  .topics p {
+    margin: 0.75rem 0 1.5rem;
+  }
+  .topics .photo {
+    flex: 1;
+    min-height: 11rem;
+    background: rgb(255 255 255 / 0.45);
+  }
+  .topics li:nth-child(1) .photo {
+    background: #a9b1e6;
+  }
+  .topics a:hover h3,
+  .news a:hover .news-title {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 3px;
+  }
+  @keyframes run {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+
+  .news {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--side);
+    padding: 6rem var(--side);
+  }
+  .news li {
+    margin-bottom: 0.5rem;
+    background: #fff;
+  }
+  .news li a {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.4rem 1.5rem;
+  }
+  .news-title {
+    font-weight: 700;
+    font-size: 1.375rem;
+    letter-spacing: -0.02em;
+  }
+  .more {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.7rem 1.3rem;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 500;
+  }
+  .more:hover {
+    background: var(--violet);
+  }
+
+  .visit {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    background: var(--cyan);
+  }
+  .visit h2,
+  .visit dl {
+    padding: 3.5rem var(--side);
+  }
+  dl {
+    display: grid;
+    align-content: start;
+    gap: 1.1rem;
+  }
+  dt {
+    font-weight: 700;
+  }
+  .map {
+    min-height: 24rem;
+    background: #5fb3c8;
+  }
+  footer {
+    padding: 1.75rem var(--side);
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 62rem) {
+    .menu-wide {
+      display: none;
+    }
+    .menu-small {
+      display: block;
+    }
+    summary {
+      padding: 0.45rem 0.9rem;
+      background: #fff;
+      color: var(--violet);
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    .menu-small nav {
+      position: absolute;
+      z-index: 10;
+      left: 0;
+      right: 0;
+      top: 100%;
+      display: grid;
+      padding: 0.75rem var(--side) 1.25rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    .menu-small nav a {
+      padding: 0.65rem 0;
+      font-weight: 500;
+    }
+  }
+  @media (max-width: 45rem) {
+    .top {
+      min-height: 4rem;
+    }
+    .intro {
+      grid-template-columns: 1fr;
+      padding-top: 2rem;
+    }
+    .hero-photo {
+      height: 15rem;
+      margin-right: calc(var(--side) * -1);
+    }
+    .topics {
+      padding-top: 3.5rem;
+    }
+    .topics ul,
+    .news,
+    .visit {
+      grid-template-columns: 1fr;
+    }
+    /* 휴대폰에서는 레인이 옆으로 누워 길이가 달라집니다 */
+    .topics ul {
+      gap: 0.75rem;
+      margin-right: calc(var(--side) * -1);
+    }
+    .topics li:nth-child(n) a {
+      min-height: 0;
+    }
+    .topics li:nth-child(1) {
+      width: 76%;
+    }
+    .topics li:nth-child(2) {
+      width: 88%;
+    }
+    .topics .photo {
+      min-height: 8rem;
+    }
+    .news {
+      padding: 4rem var(--side);
+      gap: 1.5rem;
+    }
+    .news li a {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+    .visit h2 {
+      padding-bottom: 0;
+    }
+    .visit dl {
+      padding-top: 1.5rem;
+    }
+    .map {
+      min-height: 16rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .topics li {
+      animation: none;
+    }
+  }
+</style>
