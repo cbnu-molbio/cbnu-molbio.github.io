@@ -1,43 +1,30 @@
-# Astro Starter Kit: Minimal
+# 연구실 웹사이트
 
-```sh
-npm create astro@latest -- --template minimal
+영어와 한국어로 보는 연구실 웹사이트입니다. 내용은 아직 입력 전입니다.
+
+## 내 PC에서 보기
+
+```
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+브라우저에서 http://localhost:4321 (영어), http://localhost:4321/ko/ (한국어)를 엽니다.
 
-## 🚀 Project Structure
+## 자주 바꾸는 곳
 
-Inside of your Astro project, you'll see the following folders and files:
+| 바꿀 것 | 위치 |
+|---|---|
+| 구성원, 논문, 소식, 갤러리, 연구 주제 | `src/content/`의 각 폴더 |
+| 연구실 이름, 홈, 연구, 연구실 가치, 연락처 문구 | `src/content/pages/` |
+| 메뉴와 버튼 이름 | `src/i18n/ui.ts` |
+| 색과 글꼴 | `src/styles/theme.css` |
+| 검색 노출 | `src/config/site.ts` |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+GitHub에 올린 뒤에는 [Pages CMS](https://app.pagescms.org)에서 `src/content/`의 내용을 웹 화면으로 수정할 수 있습니다.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 내용을 넣을 때
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- 영어를 먼저 넣고 한국어를 넣습니다. 한국어가 비어 있으면 영어가 대신 나옵니다.
+- 소식은 영어 글을 먼저 만든 뒤 그 글에 한국어 번역을 추가합니다.
+- 논문은 원문 그대로 한 번만 넣습니다.

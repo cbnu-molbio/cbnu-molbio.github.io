@@ -1,0 +1,366 @@
+# Pages CMS(https://app.pagescms.org) 편집 화면 설정
+# 항목을 바꾸면 src/content.config.ts도 함께 바꿔야 합니다.
+
+# 기본 언어는 영어, 추가 언어는 한국어입니다.
+i18n:
+  default: en
+  locales:
+    - code: en
+      label: English
+    - code: ko
+      label: 한국어
+
+media:
+  input: src/assets/uploads
+  output: ../../assets/uploads
+  extensions: [jpg, jpeg, png, webp]
+  # 한글 파일 이름도 문제없도록 올릴 때 새 이름을 붙입니다.
+  rename: random
+  maxsize: 10MB
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: news
+    label: 소식 (News)
+    type: collection
+    path: src/content/news
+    # 영어는 20270102-153012.md, 한국어는 20270102-153012.ko.md로 저장됩니다.
+    filename: '{year}{month}{day}-{hour}{minute}{second}.md'
+    subfolders: false
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: suffix
+        default: omit
+    view:
+      primary: title
+      fields: [title, date]
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        description: 영어 글을 먼저 만든 뒤, 그 글에 한국어 번역을 추가하세요.
+      - name: date
+        label: 날짜
+        type: date
+        default: ''
+        description: 영어 글에만 넣으면 됩니다. 두 언어가 함께 씁니다.
+        options: { format: yyyy-MM-dd }
+      - name: summary
+        label: 요약
+        type: text
+        description: 소식 목록에 보이는 한두 문장
+      - name: image
+        label: 사진
+        type: image
+        description: 영어 글에만 넣으면 됩니다. 두 언어가 함께 씁니다.
+      - name: imageAlt
+        label: 사진 설명 (대체 텍스트)
+        type: string
+        description: 비워 두면 제목으로 대신합니다.
+      - name: videoUrl
+        label: 영상 링크
+        type: string
+        description: 영어 글에만 넣으면 됩니다. 유튜브 주소는 영상으로, 다른 주소는 버튼으로 나옵니다.
+      - name: body
+        label: 본문
+        type: rich-text
+
+  - name: members
+    label: 구성원 (Members)
+    type: collection
+    path: src/content/members
+    filename: '{year}{month}{day}-{hour}{minute}{second}.md'
+    subfolders: false
+    i18n: { scheme: fields }
+    view:
+      primary: name
+      fields: [name, role, order]
+      sort: [order, role]
+      default: { sort: order, order: asc }
+    fields:
+      - name: name
+        label: 이름
+        type: string
+        localized: true
+      - name: role
+        label: 구분
+        type: select
+        required: true
+        options:
+          values:
+            - { value: professor, label: 교수 }
+            - { value: postdoc, label: 박사후연구원 }
+            - { value: graduate, label: 대학원생 }
+            - { value: undergraduate, label: 학부생 }
+            - { value: alumni, label: 졸업생 }
+      - name: position
+        label: 직함이나 과정
+        type: string
+        localized: true
+        description: 비워 두면 화면에 나오지 않습니다.
+      - name: interests
+        label: 연구 관심사
+        type: text
+        localized: true
+      - name: nowAt
+        label: 현재 소속 (졸업생만)
+        type: string
+        localized: true
+      - name: image
+        label: 사진
+        type: image
+      - name: imageAlt
+        label: 사진 설명 (대체 텍스트)
+        type: string
+        localized: true
+        description: 비워 두면 이름으로 대신합니다.
+      - name: email
+        label: 이메일
+        type: string
+      - name: website
+        label: 웹사이트 주소
+        type: string
+        description: https://로 시작하는 전체 주소
+      - name: order
+        label: 표시 순서
+        type: number
+        description: 작은 숫자가 먼저 나옵니다.
+
+  - name: publications
+    label: 논문 (Publications)
+    type: collection
+    path: src/content/publications
+    filename: '{year}{month}{day}-{hour}{minute}{second}.md'
+    subfolders: false
+    view:
+      primary: title
+      fields: [title, journal, year]
+      sort: [year, title]
+      default: { sort: year, order: desc }
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        description: 번역하지 말고 원문 그대로 넣으세요. 두 언어 화면에 똑같이 나옵니다.
+      - name: authors
+        label: 저자
+        type: text
+      - name: journal
+        label: 학술지
+        type: string
+      - name: year
+        label: 연도
+        type: number
+        options: { min: 1900, max: 2100 }
+      - name: doi
+        label: DOI
+        type: string
+        description: 10.으로 시작하는 번호나 https://doi.org/ 주소
+
+  - name: research
+    label: 연구 주제 (Research topics)
+    type: collection
+    path: src/content/research
+    filename: '{year}{month}{day}-{hour}{minute}{second}.md'
+    subfolders: false
+    i18n: { scheme: fields }
+    view:
+      primary: title
+      fields: [title, order]
+      sort: [order]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        localized: true
+      - name: summary
+        label: 설명
+        type: text
+        localized: true
+      - name: image
+        label: 사진
+        type: image
+      - name: imageAlt
+        label: 사진 설명 (대체 텍스트)
+        type: string
+        localized: true
+        description: 비워 두면 제목으로 대신합니다.
+      - name: order
+        label: 표시 순서
+        type: number
+        description: 작은 숫자가 먼저 나옵니다. 홈에는 앞의 3개가 나옵니다.
+
+  - name: gallery
+    label: 갤러리 (Gallery)
+    type: collection
+    path: src/content/gallery
+    filename: '{year}{month}{day}-{hour}{minute}{second}.md'
+    subfolders: false
+    i18n: { scheme: fields }
+    view:
+      primary: caption
+      fields: [caption, date]
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - name: image
+        label: 사진
+        type: image
+        description: 최근 사진 3장은 홈에도 나옵니다.
+      - name: caption
+        label: 사진 아래 글
+        type: string
+        localized: true
+      - name: imageAlt
+        label: 사진 설명 (대체 텍스트)
+        type: string
+        localized: true
+        description: 비워 두면 사진 아래 글로 대신합니다.
+      - name: date
+        label: 날짜
+        type: date
+        default: ''
+        options: { format: yyyy-MM-dd }
+
+  - name: pages
+    label: 페이지 문구
+    type: group
+    items:
+      - name: site
+        label: 연구실 이름
+        type: file
+        path: src/content/pages/site.md
+        operations: { create: false, delete: false }
+        i18n: { scheme: fields }
+        fields:
+          - name: name
+            label: 연구실 이름
+            type: string
+            localized: true
+
+      - name: home
+        label: 홈
+        type: file
+        path: src/content/pages/home.md
+        operations: { create: false, delete: false }
+        i18n: { scheme: fields }
+        fields:
+          - name: headline
+            label: 소개 문장
+            type: string
+            localized: true
+          - name: description
+            label: 두 줄 설명
+            type: text
+            localized: true
+          - name: image
+            label: 대표 사진
+            type: image
+          - name: imageAlt
+            label: 대표 사진 설명 (대체 텍스트)
+            type: string
+            localized: true
+          - name: peopleText
+            label: 연구실 사람들과 일상 소개
+            type: text
+            localized: true
+
+      - name: research-page
+        label: 연구 (Research)
+        type: file
+        path: src/content/pages/research.md
+        operations: { create: false, delete: false }
+        i18n: { scheme: fields }
+        fields:
+          - name: motivation
+            label: 연구 동기
+            type: text
+            localized: true
+          - name: questions
+            label: 핵심 질문
+            type: object
+            list: true
+            fields:
+              - name: question
+                label: 질문
+                type: text
+                localized: true
+
+      - name: lab-values
+        label: 연구실 가치 (Lab Values)
+        type: file
+        path: src/content/pages/lab-values.md
+        operations: { create: false, delete: false }
+        i18n: { scheme: fields }
+        fields:
+          - name: professor
+            label: 교수의 책임
+            type: text
+            localized: true
+          - name: members
+            label: 구성원의 책임
+            type: text
+            localized: true
+          - name: authorship
+            label: 논문 저자 기준
+            type: text
+            localized: true
+
+      - name: contact
+        label: 연락처와 함께하기 (Contact)
+        type: file
+        path: src/content/pages/contact.md
+        operations: { create: false, delete: false }
+        i18n: { scheme: fields }
+        fields:
+          - name: address
+            label: 주소
+            type: text
+            localized: true
+          - name: email
+            label: 이메일
+            type: string
+          - name: phone
+            label: 전화
+            type: string
+          - name: mapUrl
+            label: 지도 링크
+            type: string
+            description: https://로 시작하는 전체 주소
+          - name: joinIntro
+            label: 함께하기 - 안내 문구
+            type: text
+            localized: true
+            description: 홈의 함께하기 안내에도 나옵니다.
+          - name: joinWho
+            label: 함께하기 - 모집 대상
+            type: text
+            localized: true
+          - name: joinHow
+            label: 함께하기 - 지원 방법
+            type: text
+            localized: true
+          - name: joinEmail
+            label: 함께하기 - 문의 이메일
+            type: string
+          - name: faq
+            label: 함께하기 - 자주 묻는 질문
+            type: object
+            list: true
+            fields:
+              - name: question
+                label: 질문
+                type: string
+                localized: true
+              - name: answer
+                label: 답
+                type: text
+                localized: true
