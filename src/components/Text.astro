@@ -1,0 +1,11 @@
+---
+// 언어에 맞는 글자 하나. 영어를 대신 보여 줄 때는 lang="en"을 붙입니다.
+import type { Shown } from '../i18n';
+
+interface Props {
+  v: Shown;
+}
+const { v } = Astro.props;
+---
+
+{v.empty ? <span class="tbd">{v.text}</span> : v.fallback ? <span lang={v.lang}>{v.text}</span> : v.text}

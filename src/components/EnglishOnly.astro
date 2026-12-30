@@ -1,0 +1,14 @@
+---
+// 하나라도 영어를 대신 보여 주고 있으면 작은 안내를 표시합니다.
+import { t, type Lang, type Shown } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  of: (Shown | undefined)[];
+  class?: string;
+}
+const { lang, of, class: className } = Astro.props;
+const show = of.some((v) => v?.fallback);
+---
+
+{show && <p class:list={['mt-2 text-sm text-soft', className]}>{t(lang).englishOnly}</p>}

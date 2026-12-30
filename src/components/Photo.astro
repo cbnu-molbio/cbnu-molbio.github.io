@@ -1,0 +1,60 @@
+---
+// 사진. 사진이 없으면 단색 상자를 보여 줍니다.
+// 대체 텍스트가 없으면 이름이나 제목으로 대신하고, 빌드할 때 경고만 남깁니다.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { pick, t, type Lang, type Localized } from '../i18n';
+import { warnMissingAlt } from '../lib/warn';
+
+interface Props {
+  lang: Lang;
+  image: ImageMetadata | undefined;
+  alt: Localized | undefined;
+  /** 대체 텍스트가 없을 때 대신 쓸 이름이나 제목 */
+  name?: Localized | undefined;
+  /** 빈 상자에 표시할 말. 예: 대표 사진 */
+  label: string;
+  /** 경고에 표시할 파일 */
+  file?: string | undefined;
+  /** 화면에서 차지하는 너비. 알맞은 크기의 사진을 고르는 데 씁니다. */
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+const {
+  lang,
+  image,
+  alt,
+  name,
+  label,
+  file,
+  sizes = '(min-width: 48rem) 50vw, 100vw',
+  eager = false,
+  class: className,
+} = Astro.props;
+
+const own = pick(alt, lang);
+const instead = pick(name, lang);
+const text = !own.empty ? own.text : !instead.empty ? instead.text : label;
+if (image && own.empty) warnMissingAlt(file, text);
+---
+
+{
+  image ? (
+    <Image
+      src={image}
+      alt={text}
+      widths={[400, 800, 1200, 1800].filter((w) => w < image.width).concat(Math.min(image.width, 2400))}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      class:list={['object-cover', className]}
+    />
+  ) : (
+    <div class:list={['flex items-end bg-photo p-4 text-sm', className]}>
+      <span>
+        {label} <span class="tbd">{t(lang).placeholder}</span>
+      </span>
+    </div>
+  )
+}

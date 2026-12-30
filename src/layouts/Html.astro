@@ -1,0 +1,47 @@
+---
+// 모든 페이지의 가장 바깥 틀: 글꼴, 검색 설정, 언어 정보
+import '../styles/global.css';
+import { allowIndexing } from '../config/site';
+import { defaultLang, href, locales, pick, type Lang } from '../i18n';
+import { getPage } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  /** 페이지 제목. 홈에서는 비워 둡니다. */
+  title?: string | undefined;
+  /** 언어 부분을 뺀 현재 주소. 404 페이지에는 넣지 않습니다. */
+  path?: string;
+}
+const { lang, title, path } = Astro.props;
+const site = await getPage('site');
+const home = await getPage('home');
+const siteName = pick(site.data.name, lang).text;
+const description = pick(home.data.description, lang);
+const absolute = (l: Lang) => new URL(href(l, path ?? '/'), Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | ${siteName}` : siteName}</title>
+    {!description.empty && <meta name="description" content={description.text} />}
+    {!allowIndexing && <meta name="robots" content="noindex, nofollow" />}
+    {
+      path && (
+        <>
+          <link rel="canonical" href={absolute(lang)} />
+          {locales.map((l) => (
+            <link rel="alternate" hreflang={l} href={absolute(l)} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={absolute(defaultLang)} />
+        </>
+      )
+    }
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

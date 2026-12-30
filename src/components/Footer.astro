@@ -1,0 +1,16 @@
+---
+import { pick, t, type Lang } from '../i18n';
+import { getPage } from '../lib/content';
+import Text from './Text.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { data } = await getPage('site');
+const name = pick(data.name, lang);
+---
+
+<footer class="side mt-28 bg-pale py-10 text-sm text-soft">
+  {name.empty && `${t(lang).labName} `}<Text v={name} />
+</footer>

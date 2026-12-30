@@ -1,0 +1,15 @@
+---
+interface Props {
+  href: string;
+  outline?: boolean;
+}
+const { href, outline = false } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'inline-block border border-green px-6 py-2.5 text-[0.9375rem]',
+    outline ? 'text-green hover:bg-pale' : 'bg-green text-paper hover:border-ink hover:bg-ink',
+  ]}><slot /></a
+>

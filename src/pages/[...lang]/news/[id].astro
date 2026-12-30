@@ -1,0 +1,60 @@
+---
+import { render } from 'astro:content';
+import EnglishOnly from '../../../components/EnglishOnly.astro';
+import Photo from '../../../components/Photo.astro';
+import Text from '../../../components/Text.astro';
+import Video from '../../../components/Video.astro';
+import { formatDate, href, langPaths, pick, t, type Shown } from '../../../i18n';
+import Page from '../../../layouts/Page.astro';
+import { getNews, pickNewsBody } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const items = await getNews();
+  return langPaths().flatMap(({ params, props }) =>
+    items.map((item) => ({ params: { ...params, id: item.id }, props: { ...props, item } })),
+  );
+}
+const { lang, item } = Astro.props;
+const ui = t(lang);
+
+const title = pick(item.title, lang);
+const body = pickNewsBody(item, lang);
+const rendered = body && (await render(body.entry));
+const bodyShown: Shown | undefined = body && {
+  text: '',
+  lang: body.lang,
+  empty: false,
+  fallback: body.fallback,
+};
+---
+
+<Page lang={lang} title={title.text} ownHeading>
+  <article class="side pt-[clamp(2.5rem,6vw,5.5rem)]">
+    <p class="text-soft">
+      {
+        item.date ? (
+          <time datetime={item.date.toISOString().slice(0, 10)}>{formatDate(item.date, lang)}</time>
+        ) : (
+          `${ui.news.date} ${ui.placeholder}`
+        )
+      }
+    </p>
+    <h1 class="h1 mt-1 max-w-[26ch]"><Text v={title} /></h1>
+    <EnglishOnly lang={lang} of={[title, bodyShown]} />
+    <Photo
+      lang={lang}
+      image={item.image}
+      alt={item.imageAlt}
+      name={item.title}
+      label={ui.news.photo}
+      file={item.filePath}
+      eager
+      class="mt-8 aspect-[3/2] w-full max-w-3xl"
+    />
+    <div class="article mt-10 max-w-[68ch]" lang={body?.fallback ? body.lang : undefined}>
+      {rendered ? <rendered.Content /> : <p>{ui.placeholder}</p>}
+    </div>
+    {item.videoUrl && <Video lang={lang} url={item.videoUrl} title={title.text} />}
+    <p class="mt-14"><a class="link" href={href(lang, '/news/')}>{ui.news.back}</a></p>
+  </article>
+</Page>

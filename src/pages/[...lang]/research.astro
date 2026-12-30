@@ -1,0 +1,55 @@
+---
+import EnglishOnly from '../../components/EnglishOnly.astro';
+import Text from '../../components/Text.astro';
+import TopicCard from '../../components/TopicCard.astro';
+import { langPaths, pick, t } from '../../i18n';
+import Page from '../../layouts/Page.astro';
+import { fill, getPage, getTopics } from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const ui = t(lang).research;
+
+const { data } = await getPage('researchPage');
+const motivation = pick(data.motivation, lang);
+const questions = (data.questions?.length ? data.questions : [undefined]).map((q) =>
+  pick(q?.question, lang),
+);
+const all = await getTopics();
+const topics = fill(all, Math.max(3, all.length));
+---
+
+<Page lang={lang} title={t(lang).nav.research}>
+  <section class="section" aria-labelledby="motivation">
+    <h2 id="motivation" class="h2">{ui.motivation}</h2>
+    <p class="mt-4 max-w-[68ch] whitespace-pre-line"><Text v={motivation} /></p>
+    <EnglishOnly lang={lang} of={[motivation]} />
+  </section>
+
+  <section class="section" aria-labelledby="questions">
+    <h2 id="questions" class="h2">{ui.questions}</h2>
+    <ul class="mt-6 grid max-w-[60ch] gap-4">
+      {
+        questions.map((q) => (
+          <li class="border-l-2 border-green pl-5 text-lg">
+            <Text v={q} />
+          </li>
+        ))
+      }
+    </ul>
+    <EnglishOnly lang={lang} of={questions} class="mt-4" />
+  </section>
+
+  <section class="section" aria-labelledby="topics">
+    <h2 id="topics" class="h2">{ui.topics}</h2>
+    <ul class="mt-8 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        topics.map((topic) => (
+          <li id={topic && `topic-${topic.id}`}>
+            <TopicCard lang={lang} topic={topic} photoClass="aspect-[4/3]" />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Page>

@@ -1,0 +1,32 @@
+---
+import EnglishOnly from '../../components/EnglishOnly.astro';
+import Text from '../../components/Text.astro';
+import { langPaths, pick, t } from '../../i18n';
+import Page from '../../layouts/Page.astro';
+import { getPage } from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const ui = t(lang).labValues;
+const { data } = await getPage('labValues');
+const sections = (['professor', 'members', 'authorship'] as const).map((key) => ({
+  key,
+  text: pick(data[key], lang),
+}));
+---
+
+<Page lang={lang} title={t(lang).nav.labValues}>
+  {
+    sections.map(({ key, text }) => (
+      <section class="section" aria-labelledby={key}>
+        <h2 id={key} class="h2">
+          {ui[key]}
+        </h2>
+        <p class="mt-4 max-w-[68ch] whitespace-pre-line">
+          <Text v={text} />
+        </p>
+        <EnglishOnly lang={lang} of={[text]} />
+      </section>
+    ))
+  }
+</Page>

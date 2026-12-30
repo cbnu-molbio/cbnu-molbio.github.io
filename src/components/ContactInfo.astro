@@ -1,0 +1,54 @@
+---
+// 주소, 이메일, 전화, 지도. 홈과 연락처 페이지가 함께 씁니다.
+import { pick, shared, t, type Lang } from '../i18n';
+import { getPage } from '../lib/content';
+import EnglishOnly from './EnglishOnly.astro';
+import Text from './Text.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ui = t(lang).contact;
+const { data } = await getPage('contact');
+const address = pick(data.address, lang);
+const email = shared(data.email, lang);
+const phone = shared(data.phone, lang);
+---
+
+<div class="grid gap-x-[clamp(2rem,6vw,6rem)] gap-y-10 md:grid-cols-[4fr_7fr]">
+  <dl class="grid content-start gap-6">
+    <div>
+      <dt class="text-sm text-soft">{ui.address}</dt>
+      <dd class="whitespace-pre-line"><Text v={address} /></dd>
+      <EnglishOnly lang={lang} of={[address]} />
+    </div>
+    <div>
+      <dt class="text-sm text-soft">{ui.email}</dt>
+      <dd>
+        {email.empty ? <Text v={email} /> : <a class="link" href={`mailto:${email.text}`}>{email.text}</a>}
+      </dd>
+    </div>
+    <div>
+      <dt class="text-sm text-soft">{ui.phone}</dt>
+      <dd>
+        {phone.empty ? (
+          <Text v={phone} />
+        ) : (
+          <a class="link" href={`tel:${phone.text.replace(/[^+\d]/g, '')}`}>{phone.text}</a>
+        )}
+      </dd>
+    </div>
+  </dl>
+  <div class="flex min-h-72 items-end bg-photo p-4 text-sm md:min-h-96">
+    {
+      data.mapUrl ? (
+        <a class="bg-paper px-4 py-2 text-green hover:underline" href={data.mapUrl}>{ui.openMap}</a>
+      ) : (
+        <span>
+          {ui.map} <span class="tbd">{t(lang).placeholder}</span>
+        </span>
+      )
+    }
+  </div>
+</div>

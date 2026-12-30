@@ -1,0 +1,34 @@
+---
+// 일반 페이지 틀: 상단 메뉴 + 제목 + 내용 + 하단
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { t, withoutLang, type Lang } from '../i18n';
+import Html from './Html.astro';
+
+interface Props {
+  lang: Lang;
+  title?: string | undefined;
+  /** 제목을 페이지 안에서 직접 그릴 때 true */
+  ownHeading?: boolean;
+}
+const { lang, title, ownHeading = false } = Astro.props;
+const path = withoutLang(Astro.url.pathname);
+---
+
+<Html lang={lang} title={title} path={path}>
+  <a
+    href="#main"
+    class="absolute top-2 left-2 z-20 -translate-y-20 bg-green px-4 py-2 text-paper focus:translate-y-0"
+    >{t(lang).skipToContent}</a
+  >
+  <Header lang={lang} path={path} />
+  <main id="main" tabindex="-1" class="outline-none">
+    {
+      !ownHeading && title && (
+        <h1 class="h1 side pt-[clamp(2.5rem,6vw,5.5rem)]">{title}</h1>
+      )
+    }
+    <slot />
+  </main>
+  <Footer lang={lang} />
+</Html>

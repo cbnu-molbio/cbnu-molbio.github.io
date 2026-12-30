@@ -1,0 +1,32 @@
+---
+// 유튜브 주소는 영상으로, 그 밖의 주소는 버튼으로 보여 줍니다.
+import { t, type Lang } from '../i18n';
+import Button from './Button.astro';
+
+interface Props {
+  lang: Lang;
+  url: string;
+  title: string;
+}
+const { lang, url, title } = Astro.props;
+const id = url.match(
+  /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/,
+)?.[1];
+---
+
+<div class="mt-10 max-w-3xl">
+  {
+    id ? (
+      <iframe
+        class="aspect-video w-full"
+        src={`https://www.youtube-nocookie.com/embed/${id}`}
+        title={`${t(lang).news.video}: ${title}`}
+        loading="lazy"
+        allow="encrypted-media; picture-in-picture"
+        allowfullscreen
+      />
+    ) : (
+      <Button href={url}>{t(lang).news.watchVideo}</Button>
+    )
+  }
+</div>

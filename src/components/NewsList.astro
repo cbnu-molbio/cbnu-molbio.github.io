@@ -1,0 +1,53 @@
+---
+import { formatDate, href, pick, t, type Lang } from '../i18n';
+import type { NewsItem } from '../lib/content';
+import EnglishOnly from './EnglishOnly.astro';
+import Text from './Text.astro';
+
+interface Props {
+  lang: Lang;
+  items: (NewsItem | undefined)[];
+  /** 소식 목록 페이지에서는 요약도 보여 줍니다. */
+  withSummary?: boolean;
+  heading?: 'h2' | 'h3';
+}
+const { lang, items, withSummary = false, heading: Heading = 'h3' } = Astro.props;
+const ui = t(lang);
+---
+
+<ul class="grid gap-8">
+  {
+    items.map((item) => {
+      const title = pick(item?.title, lang);
+      const summary = withSummary ? pick(item?.summary, lang) : undefined;
+      return (
+        <li>
+          <p class="text-sm text-soft">
+            {item?.date ? (
+              <time datetime={item.date.toISOString().slice(0, 10)}>{formatDate(item.date, lang)}</time>
+            ) : (
+              <>
+                {ui.news.date} <span class="tbd">{ui.placeholder}</span>
+              </>
+            )}
+          </p>
+          <Heading class="h3">
+            {item ? (
+              <a class="hover:text-green hover:underline hover:decoration-1 hover:underline-offset-8" href={href(lang, `/news/${item.id}/`)}>
+                <Text v={title} />
+              </a>
+            ) : (
+              <Text v={title} />
+            )}
+          </Heading>
+          {summary && (
+            <p class="mt-1 max-w-[65ch] text-soft">
+              <Text v={summary} />
+            </p>
+          )}
+          <EnglishOnly lang={lang} of={[title, summary]} class="mt-1" />
+        </li>
+      );
+    })
+  }
+</ul>

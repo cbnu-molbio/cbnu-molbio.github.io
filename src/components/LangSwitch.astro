@@ -1,0 +1,34 @@
+---
+// 보고 있는 페이지의 다른 언어로 이동하는 "EN | 한국어" 버튼
+import { href, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+const { lang, path } = Astro.props;
+const options = [
+  { code: 'en', label: 'EN' },
+  { code: 'ko', label: '한국어' },
+] as const;
+---
+
+<nav class="flex items-center text-sm whitespace-nowrap" aria-label={t(lang).language}>
+  {
+    options.map(({ code, label }, i) => (
+      <>
+        {i > 0 && <span aria-hidden="true" class="text-soft">|</span>}
+        <a
+          href={href(code, path)}
+          lang={code}
+          hreflang={code}
+          data-switch={code}
+          aria-current={code === lang ? 'true' : undefined}
+          class="px-2 py-2 text-soft hover:text-green hover:underline aria-[current]:font-bold aria-[current]:text-green"
+        >
+          {label}
+        </a>
+      </>
+    ))
+  }
+</nav>

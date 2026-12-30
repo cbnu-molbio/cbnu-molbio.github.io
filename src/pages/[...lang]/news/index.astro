@@ -1,0 +1,22 @@
+---
+import NewsList from '../../../components/NewsList.astro';
+import { langPaths, t } from '../../../i18n';
+import Page from '../../../layouts/Page.astro';
+import { getNews } from '../../../lib/content';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const items = await getNews();
+---
+
+<Page lang={lang} title={t(lang).nav.news}>
+  <div class="side pt-12">
+    {
+      items.length > 0 ? (
+        <NewsList lang={lang} items={items} withSummary heading="h2" />
+      ) : (
+        <p>{t(lang).placeholder}</p>
+      )
+    }
+  </div>
+</Page>

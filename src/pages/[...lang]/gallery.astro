@@ -1,0 +1,51 @@
+---
+import EnglishOnly from '../../components/EnglishOnly.astro';
+import Photo from '../../components/Photo.astro';
+import Text from '../../components/Text.astro';
+import { formatDate, langPaths, pick, t } from '../../i18n';
+import Page from '../../layouts/Page.astro';
+import { fill, getGallery } from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const all = await getGallery();
+const photos = fill(all, Math.max(3, all.length)).map((entry) => ({
+  entry,
+  caption: pick(entry?.data.caption, lang),
+}));
+---
+
+<Page lang={lang} title={t(lang).nav.gallery}>
+  <ul class="side grid gap-x-6 gap-y-12 pt-12 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      photos.map(({ entry, caption }) => (
+        <li>
+          <figure>
+            <Photo
+              lang={lang}
+              image={entry?.data.image}
+              alt={entry?.data.imageAlt}
+              name={entry?.data.caption}
+              label={t(lang).gallery.photo}
+              file={entry?.filePath}
+              class="aspect-[4/3] w-full"
+            />
+            <figcaption class="mt-3">
+              <p>
+                <Text v={caption} />
+              </p>
+              {entry?.data.date && (
+                <p class="text-sm text-soft">
+                  <time datetime={entry.data.date.toISOString().slice(0, 10)}>
+                    {formatDate(entry.data.date, lang)}
+                  </time>
+                </p>
+              )}
+              <EnglishOnly lang={lang} of={[caption]} />
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+</Page>

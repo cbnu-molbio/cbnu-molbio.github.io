@@ -1,0 +1,20 @@
+/* ★ 색과 글꼴은 이 파일에서만 바꿉니다. 바꾸면 사이트 전체에 반영됩니다. */
+
+/* 글꼴 파일. 다른 글꼴로 바꾸려면 설치한 뒤 이 줄과 아래 --font-* 를 함께 고칩니다. */
+@import '@fontsource/gowun-batang/400.css';
+@import '@fontsource/gowun-batang/700.css';
+@import '@fontsource-variable/noto-sans-kr/index.css';
+
+@theme {
+  /* Tailwind 기본 색을 모두 지우고 아래 색만 씁니다. */
+  --color-*: initial;
+  --color-paper: #ffffff; /* 배경 */
+  --color-ink: #1c2b28; /* 글자 */
+  --color-soft: #52625b; /* 보조 글자 */
+  --color-green: #1d5648; /* 버튼과 링크 */
+  --color-photo: #bccfc6; /* 사진 자리 */
+  --color-pale: #eff4f1; /* 연한 구역 배경 */
+
+  --font-heading: 'Gowun Batang', serif; /* 제목 */
+  --font-body: 'Noto Sans KR Variable', sans-serif; /* 본문 */
+}
