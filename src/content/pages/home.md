@@ -1,5 +1,4 @@
 ---
-image: ../../assets/uploads/0922f81ca2401706fad2fc4e.jpg
 imageAlt:
   en: ""
   ko: ""
@@ -12,4 +11,5 @@ description:
 peopleText:
   en: ""
   ko: ""
+image: ../../assets/uploads/cd63f98090264d2edc944ce1.jpg
 ---
