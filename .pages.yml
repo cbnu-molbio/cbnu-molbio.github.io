@@ -105,6 +105,10 @@ content:
         type: string
         localized: true
         description: 비워 두면 화면에 나오지 않습니다.
+      - name: bio
+        label: 소개 (교수만)
+        type: text
+        localized: true
       - name: interests
         label: 연구 관심사
         type: text

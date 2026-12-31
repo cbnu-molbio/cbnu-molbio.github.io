@@ -5,6 +5,7 @@
 const en = {
   placeholder: '[To be added]',
   englishOnly: 'This content is available in English only.',
+  emptyPage: 'This page is being prepared.',
   skipToContent: 'Skip to content',
   mainMenu: 'Main menu',
   menu: 'Menu',
@@ -49,6 +50,7 @@ const en = {
       alumni: 'Alumni',
     },
     photo: 'Photo',
+    bio: 'About',
     interests: 'Research interests',
     email: 'Email',
     website: 'Website',
@@ -99,6 +101,7 @@ const en = {
 const ko: typeof en = {
   placeholder: '[입력 예정]',
   englishOnly: '영어로만 제공되는 내용입니다',
+  emptyPage: '준비 중인 페이지입니다.',
   skipToContent: '본문으로 바로가기',
   mainMenu: '주 메뉴',
   menu: '메뉴',
@@ -143,6 +146,7 @@ const ko: typeof en = {
       alumni: '졸업생',
     },
     photo: '사진',
+    bio: '소개',
     interests: '연구 관심사',
     email: '이메일',
     website: '웹사이트',

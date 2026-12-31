@@ -1,0 +1,42 @@
+# main에 올라온 내용을 검사하고 빌드한 뒤 GitHub Pages에 공개합니다.
+# 검사(astro check)나 빌드가 실패하면 공개하지 않고, 기존 사이트가 그대로 유지됩니다.
+# 참고: https://docs.astro.build/en/guides/deploy/github/
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # GitHub의 Actions 탭에서 직접 실행할 수도 있습니다.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 연달아 올리면 앞의 배포가 끝난 뒤 가장 최근 것을 배포합니다.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout your repository using git
+        uses: actions/checkout@v7
+      - name: Install, check, build, and upload your site
+        uses: withastro/action@v6
+        with:
+          build-cmd: npm run check && npm run build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

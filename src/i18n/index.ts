@@ -1,4 +1,5 @@
 // 언어 처리에 쓰는 함수 모음
+import { published } from '../config/site';
 import { ui } from './ui';
 
 export const locales = ['en', 'ko'] as const;
@@ -44,6 +45,18 @@ export function shared(value: string | undefined, lang: Lang): Shown {
   const empty = isBlank(value);
   return { text: empty ? ui[lang].placeholder : value!, lang, empty, fallback: false };
 }
+
+/**
+ * 화면에 표시할지 정합니다. 정식 공개 전에는 항상 표시하고(빈 자리 표시 포함),
+ * 정식 공개 후에는 하나라도 내용이 있을 때만 표시합니다.
+ */
+export const shows = (...values: (Shown | undefined)[]) =>
+  !published || values.some((v) => v && !v.empty);
+
+/** 브라우저 탭 제목. 정식 공개 후 연구실 이름이 비어 있으면 이름을 뺍니다. */
+export const tabTitle = (lang: Lang, title: string | undefined, siteName: Shown) =>
+  [title, shows(siteName) ? siteName.text : undefined].filter(Boolean).join(' | ') ||
+  ui[lang].nav.home;
 
 /** '/news/' → 영어 '/news/', 한국어 '/ko/news/' */
 export function href(lang: Lang, path: string): string {

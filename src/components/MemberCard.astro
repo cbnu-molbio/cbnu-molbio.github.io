@@ -1,0 +1,85 @@
+---
+// 구성원 한 명. wide는 교수용 배치로, PC에서 사진을 왼쪽에, 글을 오른쪽에 넓게 놓습니다.
+import type { CollectionEntry } from 'astro:content';
+import { published } from '../config/site';
+import { pick, shared, shows, t, type Lang } from '../i18n';
+import EnglishOnly from './EnglishOnly.astro';
+import Photo from './Photo.astro';
+import Text from './Text.astro';
+
+interface Props {
+  lang: Lang;
+  member: CollectionEntry<'members'>;
+  wide?: boolean;
+  /** 다른 구성원에게 사진이 있어 사진 자리를 비워 두어야 할 때 true */
+  keepBox?: boolean;
+}
+const { lang, member, wide = false, keepBox } = Astro.props;
+const ui = t(lang).members;
+const { data, filePath } = member;
+const hasPhotoArea = !published || !!data.image || keepBox;
+
+const name = pick(data.name, lang);
+const position = pick(data.position, lang);
+const email = shared(data.email, lang);
+// 소개는 교수만, 현재 소속은 졸업생만 보여 줍니다.
+const details = [
+  { label: ui.bio, text: data.role === 'professor' ? pick(data.bio, lang) : undefined },
+  { label: ui.interests, text: pick(data.interests, lang) },
+  { label: ui.nowAt, text: data.role === 'alumni' ? pick(data.nowAt, lang) : undefined },
+].flatMap(({ label, text }) => (text && shows(text) ? [{ label, text }] : []));
+---
+
+<div
+  class:list={[
+    wide &&
+      hasPhotoArea &&
+      'md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:items-start md:gap-x-[clamp(2rem,5vw,4.5rem)]',
+  ]}
+>
+  <Photo
+    lang={lang}
+    image={data.image}
+    alt={data.imageAlt}
+    name={data.name}
+    label={ui.photo}
+    file={filePath}
+    sizes={wide
+      ? '(min-width: 48rem) 33vw, 100vw'
+      : '(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, 100vw'}
+    keepBox={keepBox}
+    class:list={['mb-4 aspect-[4/5] w-full', wide && 'md:mb-0']}
+  />
+  <div>
+    <h3 class:list={['h3', wide && 'md:text-[1.75rem]']}><Text v={name} /></h3>
+    {!position.empty && <p><Text v={position} /></p>}
+    {
+      (details.length > 0 || shows(email)) && (
+        <dl class:list={['mt-3 grid gap-2', wide ? 'max-w-[68ch] md:mt-6 md:gap-6' : 'text-[0.9375rem]']}>
+          {details.map(({ label, text }) => (
+            <div>
+              <dt class="text-sm text-soft">{label}</dt>
+              <dd class="whitespace-pre-line"><Text v={text} /></dd>
+            </div>
+          ))}
+          {shows(email) && (
+            <div>
+              <dt class="text-sm text-soft">{ui.email}</dt>
+              <dd class="break-words">
+                {email.empty ? <Text v={email} /> : <a class="link" href={`mailto:${email.text}`}>{email.text}</a>}
+              </dd>
+            </div>
+          )}
+        </dl>
+      )
+    }
+    {
+      data.website && (
+        <p class:list={['mt-2', wide ? 'md:mt-6' : 'text-[0.9375rem]']}>
+          <a class="link" href={data.website}>{ui.website}</a>
+        </p>
+      )
+    }
+    <EnglishOnly lang={lang} of={[name, position, ...details.map((d) => d.text)]} />
+  </div>
+</div>

@@ -19,9 +19,20 @@ npm run dev
 | 연구실 이름, 홈, 연구, 연구실 가치, 연락처 문구 | `src/content/pages/` |
 | 메뉴와 버튼 이름 | `src/i18n/ui.ts` |
 | 색과 글꼴 | `src/styles/theme.css` |
-| 검색 노출 | `src/config/site.ts` |
+| 정식 공개 스위치 | `src/config/site.ts`의 `published` |
 
 GitHub에 올린 뒤에는 [Pages CMS](https://app.pagescms.org)에서 `src/content/`의 내용을 웹 화면으로 수정할 수 있습니다.
+
+## 정식 공개
+
+내용을 채운 뒤 `src/config/site.ts`의 `published`를 `true`로 바꿉니다.
+검색 차단(noindex)이 없어지고, 비어 있는 항목과 구성원이 없는 직책은 화면에서 숨겨집니다.
+
+## 배포
+
+`main`에 올리면 GitHub Actions가 검사와 빌드를 한 뒤 https://cbnu-molbio.github.io 에 공개합니다.
+검사나 빌드가 실패하면 공개되지 않고 기존 사이트가 유지됩니다.
+Pages CMS에서 저장한 내용도 `main`에 올라가므로 잠시 뒤 사이트에 나타납니다.
 
 ## 내용을 넣을 때
 

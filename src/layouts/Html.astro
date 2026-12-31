@@ -1,8 +1,8 @@
 ---
 // 모든 페이지의 가장 바깥 틀: 글꼴, 검색 설정, 언어 정보
 import '../styles/global.css';
-import { allowIndexing } from '../config/site';
-import { defaultLang, href, locales, pick, type Lang } from '../i18n';
+import { published } from '../config/site';
+import { defaultLang, href, locales, pick, tabTitle, type Lang } from '../i18n';
 import { getPage } from '../lib/content';
 
 interface Props {
@@ -15,7 +15,7 @@ interface Props {
 const { lang, title, path } = Astro.props;
 const site = await getPage('site');
 const home = await getPage('home');
-const siteName = pick(site.data.name, lang).text;
+const siteName = pick(site.data.name, lang);
 const description = pick(home.data.description, lang);
 const absolute = (l: Lang) => new URL(href(l, path ?? '/'), Astro.site).href;
 ---
@@ -25,9 +25,9 @@ const absolute = (l: Lang) => new URL(href(l, path ?? '/'), Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ? `${title} | ${siteName}` : siteName}</title>
+    <title>{tabTitle(lang, title, siteName)}</title>
     {!description.empty && <meta name="description" content={description.text} />}
-    {!allowIndexing && <meta name="robots" content="noindex, nofollow" />}
+    {!published && <meta name="robots" content="noindex, nofollow" />}
     {
       path && (
         <>

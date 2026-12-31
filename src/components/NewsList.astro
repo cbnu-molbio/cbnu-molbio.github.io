@@ -1,5 +1,6 @@
 ---
-import { formatDate, href, pick, t, type Lang } from '../i18n';
+import { published } from '../config/site';
+import { formatDate, href, pick, shows, t, type Lang } from '../i18n';
 import type { NewsItem } from '../lib/content';
 import EnglishOnly from './EnglishOnly.astro';
 import Text from './Text.astro';
@@ -22,15 +23,17 @@ const ui = t(lang);
       const summary = withSummary ? pick(item?.summary, lang) : undefined;
       return (
         <li>
-          <p class="text-sm text-soft">
-            {item?.date ? (
-              <time datetime={item.date.toISOString().slice(0, 10)}>{formatDate(item.date, lang)}</time>
-            ) : (
-              <>
-                {ui.news.date} <span class="tbd">{ui.placeholder}</span>
-              </>
-            )}
-          </p>
+          {(item?.date || !published) && (
+            <p class="text-sm text-soft">
+              {item?.date ? (
+                <time datetime={item.date.toISOString().slice(0, 10)}>{formatDate(item.date, lang)}</time>
+              ) : (
+                <>
+                  {ui.news.date} <span class="tbd">{ui.placeholder}</span>
+                </>
+              )}
+            </p>
+          )}
           <Heading class="h3">
             {item ? (
               <a class="hover:text-green hover:underline hover:decoration-1 hover:underline-offset-8" href={href(lang, `/news/${item.id}/`)}>
@@ -40,7 +43,7 @@ const ui = t(lang);
               <Text v={title} />
             )}
           </Heading>
-          {summary && (
+          {summary && shows(summary) && (
             <p class="mt-1 max-w-[65ch] text-soft">
               <Text v={summary} />
             </p>

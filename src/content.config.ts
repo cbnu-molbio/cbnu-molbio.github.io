@@ -43,6 +43,7 @@ const members = defineCollection({
       name: localized,
       role: z.enum(['professor', 'postdoc', 'graduate', 'undergraduate', 'alumni']),
       position: localized,
+      bio: localized,
       interests: localized,
       nowAt: localized,
       image: photo(image),

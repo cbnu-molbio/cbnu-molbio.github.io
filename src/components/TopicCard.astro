@@ -1,6 +1,7 @@
 ---
+// 연구 주제 카드. 모든 카드의 크기와 사진 비율이 같습니다.
 import type { CollectionEntry } from 'astro:content';
-import { pick, t, type Lang } from '../i18n';
+import { pick, shows, t, type Lang } from '../i18n';
 import EnglishOnly from './EnglishOnly.astro';
 import Photo from './Photo.astro';
 import Text from './Text.astro';
@@ -8,20 +9,18 @@ import Text from './Text.astro';
 interface Props {
   lang: Lang;
   topic: CollectionEntry<'research'> | undefined;
-  photoClass: string;
   /** 있으면 카드를 눌러 이동합니다. */
   link?: string;
+  /** 다른 카드에 사진이 있어 사진 자리를 비워 두어야 할 때 true */
+  keepBox?: boolean;
 }
-const { lang, topic, photoClass, link } = Astro.props;
+const { lang, topic, link, keepBox } = Astro.props;
 const title = pick(topic?.data.title, lang);
 const summary = pick(topic?.data.summary, lang);
 const Tag = link ? 'a' : 'div';
 ---
 
-<Tag
-  href={link}
-  class:list={['group block', link && 'md:row-span-2 md:grid md:grid-rows-subgrid']}
->
+<Tag href={link} class="group block">
   <Photo
     lang={lang}
     image={topic?.data.image}
@@ -29,14 +28,19 @@ const Tag = link ? 'a' : 'div';
     name={topic?.data.title}
     label={t(lang).research.photo}
     file={topic?.filePath}
-    class={`w-full ${photoClass}`}
+    sizes="(min-width: 48rem) 33vw, 100vw"
+    keepBox={keepBox}
+    class="mb-5 aspect-[4/3] w-full"
   />
-  {/* 홈에서는 사진 세 장의 아랫줄을 맞추기 위해 사진과 글이 각각 한 줄을 차지합니다. */}
-  <div>
-  <h3 class:list={['h3 mt-5', link && 'group-hover:text-green group-hover:underline group-hover:decoration-1 group-hover:underline-offset-8']}>
+  <h3
+    class:list={[
+      'h3',
+      link &&
+        'group-hover:text-green group-hover:underline group-hover:decoration-1 group-hover:underline-offset-8',
+    ]}
+  >
     <Text v={title} />
   </h3>
-  <p class="mt-1 whitespace-pre-line text-soft"><Text v={summary} /></p>
+  {shows(summary) && <p class="mt-1 whitespace-pre-line text-soft"><Text v={summary} /></p>}
   <EnglishOnly lang={lang} of={[title, summary]} />
-  </div>
 </Tag>

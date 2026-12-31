@@ -1,4 +1,5 @@
 ---
+import { published } from '../../config/site';
 import { langPaths, t } from '../../i18n';
 import Page from '../../layouts/Page.astro';
 import { getPublicationsByYear } from '../../lib/content';
@@ -14,52 +15,70 @@ const groups = (await getPublicationsByYear()).map((g) => ({
   label: g.year ? String(g.year) : `${ui.year} ${tbd}`,
 }));
 
+// 연도가 없는 논문은 정식 공개 전에만 "연도 [입력 예정]"으로 묶어 보여 줍니다.
+const labelled = groups.filter((g) => g.year || !published);
+
 // "10.1000/xyz"와 "https://doi.org/10.1000/xyz" 두 형태를 모두 받습니다.
 const doiCode = (doi: string) => doi.trim().replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)/i, '');
 ---
 
-<Page lang={lang} title={t(lang).nav.publications}>
+<Page lang={lang} title={t(lang).nav.publications} empty={published && groups.length === 0}>
   {
     groups.length === 0 ? (
-      <p class="section">{tbd}</p>
+      !published && <p class="section">{tbd}</p>
     ) : (
       <>
-        <nav class="side mt-8 flex flex-wrap items-baseline gap-x-5 gap-y-1" aria-label={ui.jumpToYear}>
-          <span class="text-sm text-soft">{ui.jumpToYear}</span>
-          {groups.map((g) => (
-            <a class="link py-1" href={`#${g.id}`}>
-              {g.label}
-            </a>
-          ))}
-        </nav>
+        {labelled.length > 0 && (
+          <nav class="side mt-8 flex flex-wrap items-baseline gap-x-5 gap-y-1" aria-label={ui.jumpToYear}>
+            <span class="text-sm text-soft">{ui.jumpToYear}</span>
+            {labelled.map((g) => (
+              <a class="link py-1" href={`#${g.id}`}>
+                {g.label}
+              </a>
+            ))}
+          </nav>
+        )}
         {groups.map((g) => (
-          <section class="section grid gap-x-12 gap-y-6 md:grid-cols-[1fr_4fr]" aria-labelledby={g.id}>
-            <h2 id={g.id} class="h2">
-              {g.year ?? (
-                <>
-                  {ui.year} <span class="tbd">{tbd}</span>
-                </>
-              )}
-            </h2>
-            <ul class="grid max-w-[75ch] gap-10 md:pt-2">
+          <section class="section grid gap-x-12 gap-y-6 md:grid-cols-[1fr_4fr]" aria-labelledby={g.year || !published ? g.id : undefined}>
+            {(g.year || !published) && (
+              <h2 id={g.id} class="h2">
+                {g.year ?? (
+                  <>
+                    {ui.year} <span class="tbd">{tbd}</span>
+                  </>
+                )}
+              </h2>
+            )}
+            <ul class="grid md:col-start-2 max-w-[75ch] gap-10 md:pt-2">
               {g.items.map(({ data }) => (
                 <li>
                   <h3 class="text-lg leading-relaxed [font-family:var(--font-body)] font-semibold">
                     {data.title ?? tbd}
                   </h3>
-                  <p class="mt-1">{data.authors ?? `${ui.authors} ${tbd}`}</p>
-                  <p class="text-soft">
-                    {data.journal ?? `${ui.journal} ${tbd}`}, {data.year ?? `${ui.year} ${tbd}`}
-                  </p>
-                  <p class="break-all">
-                    {data.doi ? (
-                      <a class="link" href={`https://doi.org/${doiCode(data.doi)}`}>
-                        {`https://doi.org/${doiCode(data.doi)}`}
-                      </a>
-                    ) : (
-                      `DOI ${tbd}`
-                    )}
-                  </p>
+                  {(data.authors || !published) && (
+                    <p class="mt-1">{data.authors ?? `${ui.authors} ${tbd}`}</p>
+                  )}
+                  {(data.journal || data.year || !published) && (
+                    <p class="text-soft">
+                      {[
+                        data.journal ?? (!published && `${ui.journal} ${tbd}`),
+                        data.year ?? (!published && `${ui.year} ${tbd}`),
+                      ]
+                        .filter(Boolean)
+                        .join(', ')}
+                    </p>
+                  )}
+                  {(data.doi || !published) && (
+                    <p class="break-all">
+                      {data.doi ? (
+                        <a class="link" href={`https://doi.org/${doiCode(data.doi)}`}>
+                          {`https://doi.org/${doiCode(data.doi)}`}
+                        </a>
+                      ) : (
+                        `DOI ${tbd}`
+                      )}
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>

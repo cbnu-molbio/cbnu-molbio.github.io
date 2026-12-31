@@ -1,8 +1,9 @@
 ---
-// 사진. 사진이 없으면 단색 상자를 보여 줍니다.
+// 사진. 사진이 없으면 단색 상자를 보여 주고, 정식 공개 후에는 숨깁니다.
 // 대체 텍스트가 없으면 이름이나 제목으로 대신하고, 빌드할 때 경고만 남깁니다.
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import { published } from '../config/site';
 import { pick, t, type Lang, type Localized } from '../i18n';
 import { warnMissingAlt } from '../lib/warn';
 
@@ -19,6 +20,8 @@ interface Props {
   /** 화면에서 차지하는 너비. 알맞은 크기의 사진을 고르는 데 씁니다. */
   sizes?: string;
   eager?: boolean;
+  /** 정식 공개 후에도 빈 상자를 남깁니다. 옆 카드와 줄을 맞출 때 씁니다. */
+  keepBox?: boolean;
   class?: string;
 }
 const {
@@ -30,6 +33,7 @@ const {
   file,
   sizes = '(min-width: 48rem) 50vw, 100vw',
   eager = false,
+  keepBox = false,
   class: className,
 } = Astro.props;
 
@@ -50,6 +54,8 @@ if (image && own.empty) warnMissingAlt(file, text);
       fetchpriority={eager ? 'high' : 'auto'}
       class:list={['object-cover', className]}
     />
+  ) : published ? (
+    keepBox && <div class:list={['bg-photo', className]} />
   ) : (
     <div class:list={['flex items-end bg-photo p-4 text-sm', className]}>
       <span>

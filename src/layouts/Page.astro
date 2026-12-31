@@ -10,8 +10,10 @@ interface Props {
   title?: string | undefined;
   /** 제목을 페이지 안에서 직접 그릴 때 true */
   ownHeading?: boolean;
+  /** 정식 공개 후 표시할 내용이 하나도 없는 페이지이면 true. 짧은 안내를 보여 줍니다. */
+  empty?: boolean;
 }
-const { lang, title, ownHeading = false } = Astro.props;
+const { lang, title, ownHeading = false, empty = false } = Astro.props;
 const path = withoutLang(Astro.url.pathname);
 ---
 
@@ -28,6 +30,7 @@ const path = withoutLang(Astro.url.pathname);
         <h1 class="h1 side pt-[clamp(2.5rem,6vw,5.5rem)]">{title}</h1>
       )
     }
+    {empty && <p class="side pt-8 text-soft">{t(lang).emptyPage}</p>}
     <slot />
   </main>
   <Footer lang={lang} />

@@ -1,5 +1,5 @@
 ---
-import { pick, t, type Lang } from '../i18n';
+import { pick, shows, t, type Lang } from '../i18n';
 import { getPage } from '../lib/content';
 import Text from './Text.astro';
 
@@ -12,5 +12,5 @@ const name = pick(data.name, lang);
 ---
 
 <footer class="side mt-28 bg-pale py-10 text-sm text-soft">
-  {name.empty && `${t(lang).labName} `}<Text v={name} />
+  {shows(name) && name.empty && `${t(lang).labName} `}<Text v={name} />
 </footer>

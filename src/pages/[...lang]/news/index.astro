@@ -1,6 +1,7 @@
 ---
 import NewsList from '../../../components/NewsList.astro';
 import { langPaths, t } from '../../../i18n';
+import { published } from '../../../config/site';
 import Page from '../../../layouts/Page.astro';
 import { getNews } from '../../../lib/content';
 
@@ -9,13 +10,13 @@ const { lang } = Astro.props;
 const items = await getNews();
 ---
 
-<Page lang={lang} title={t(lang).nav.news}>
+<Page lang={lang} title={t(lang).nav.news} empty={published && items.length === 0}>
   <div class="side pt-12">
     {
       items.length > 0 ? (
         <NewsList lang={lang} items={items} withSummary heading="h2" />
       ) : (
-        <p>{t(lang).placeholder}</p>
+        !published && <p>{t(lang).placeholder}</p>
       )
     }
   </div>

@@ -4,12 +4,12 @@
 import Button from '../components/Button.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { href, locales, pick, t, type Lang } from '../i18n';
+import { href, locales, pick, t, tabTitle, type Lang } from '../i18n';
 import Html from '../layouts/Html.astro';
 import { getPage } from '../lib/content';
 
 const { data: site } = await getPage('site');
-const fullTitle = (lang: Lang) => `${t(lang).notFound.title} | ${pick(site.name, lang).text}`;
+const fullTitle = (lang: Lang) => tabTitle(lang, t(lang).notFound.title, pick(site.name, lang));
 ---
 
 <Html lang="en" title={t('en').notFound.title}>

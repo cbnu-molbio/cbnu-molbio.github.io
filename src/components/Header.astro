@@ -1,6 +1,6 @@
 ---
 import { menu } from '../config/site';
-import { href, pick, t, type Lang } from '../i18n';
+import { href, pick, shows, t, type Lang } from '../i18n';
 import { getPage } from '../lib/content';
 import LangSwitch from './LangSwitch.astro';
 import Text from './Text.astro';
@@ -18,9 +18,16 @@ const isCurrent = (to: string) => (to === '/' ? path === '/' : path.startsWith(t
 ---
 
 <header class="side relative flex min-h-16 items-center gap-x-4 lg:min-h-20">
-  <a class="mr-auto py-2 font-heading text-[1.0625rem] leading-snug font-bold" href={href(lang, '/')}>
-    {name.empty && `${ui.labName} `}<Text v={name} />
-  </a>
+  {
+    shows(name) ? (
+      <a class="mr-auto py-2 font-heading text-[1.0625rem] leading-snug font-bold" href={href(lang, '/')}>
+        {name.empty && `${ui.labName} `}
+        <Text v={name} />
+      </a>
+    ) : (
+      <span class="mr-auto" />
+    )
+  }
 
   <nav class="hidden gap-x-[clamp(0.9rem,1.6vw,1.75rem)] text-[0.9375rem] lg:flex" aria-label={ui.mainMenu}>
     {

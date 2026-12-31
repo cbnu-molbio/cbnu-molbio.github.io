@@ -1,5 +1,7 @@
 ---
-// 언어에 맞는 글자 하나. 영어를 대신 보여 줄 때는 lang="en"을 붙입니다.
+// 언어에 맞는 글자 하나. 비어 있으면 자리 표시를 보여 주고, 정식 공개 후에는 숨깁니다.
+// 영어를 대신 보여 줄 때는 lang="en"을 붙입니다.
+import { published } from '../config/site';
 import type { Shown } from '../i18n';
 
 interface Props {
@@ -8,4 +10,4 @@ interface Props {
 const { v } = Astro.props;
 ---
 
-{v.empty ? <span class="tbd">{v.text}</span> : v.fallback ? <span lang={v.lang}>{v.text}</span> : v.text}
+{v.empty ? !published && <span class="tbd">{v.text}</span> : v.fallback ? <span lang={v.lang}>{v.text}</span> : v.text}
