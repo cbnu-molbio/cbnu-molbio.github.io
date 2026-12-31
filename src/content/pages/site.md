@@ -1,3 +1,5 @@
 ---
-name: { en: "", ko: "" }
+name:
+  en: Sung Hwan Cho Lab site
+  ko: ""
 ---
